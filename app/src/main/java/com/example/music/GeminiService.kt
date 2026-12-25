@@ -14,22 +14,8 @@ class GeminiService(private val context: Context) {
     private val generativeModel by lazy {
         GenerativeModel(
             modelName = "gemini-pro",
-            apiKey = getApiKey()
+            apiKey = BuildConfig.GEMINI_API_KEY
         )
-    }
-    
-    // Get the API key from metadata
-    private fun getApiKey(): String {
-        return try {
-            val applicationInfo = context.packageManager.getApplicationInfo(
-                context.packageName, 
-                android.content.pm.PackageManager.GET_META_DATA
-            )
-            applicationInfo.metaData.getString("com.google.ai.generative.GEMINI_API_KEY") ?: ""
-        } catch (e: Exception) {
-            Log.e("GeminiService", "Error getting API key", e)
-            ""
-        }
     }
     
     // Process user input with Gemini

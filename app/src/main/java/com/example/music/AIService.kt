@@ -10,7 +10,7 @@ import java.net.HttpURLConnection
 import kotlinx.coroutines.coroutineScope
 
 class AIService(private val context: Context) {
-    private val apiKey = context.getString(R.string.gemini_api_key)
+    private val apiKey = BuildConfig.GEMINI_API_KEY
     private val baseUrl = "https://generativelanguage.googleapis.com/v1beta/models"
 
     suspend fun getSongMetadata(fileName: String): SongMetadata = withContext(Dispatchers.IO) {
