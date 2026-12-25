@@ -24,10 +24,6 @@
         android:theme="@style/Theme.Music"
         tools:targetApi="31">
         
-        <meta-data
-            android:name="com.google.ai.generative.GEMINI_API_KEY"
-            android:value="AIzaSyBq4R1YJA5zWIcRZvHvvQK0gzGTriunDr0" />
-        
         <activity
             android:name=".LoginActivity"
             android:exported="true">

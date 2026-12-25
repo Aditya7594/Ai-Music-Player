@@ -12,7 +12,6 @@
     <string name="volume_down">Volume down</string>
     <string name="now_playing_format">Now Playing: %1$s</string>
     <string name="default_web_client_id">1033431512748-98duvg5ivpre9kqrbc2sn2l8l8es2klb.apps.googleusercontent.com</string>
-    <string name="gemini_api_key">AIzaSyBq4R1YJA5zWIcRZvHvvQK0gzGTriunDr0</string>
     
     <!-- Login & Register -->
     <string name="hint_email">Email</string>

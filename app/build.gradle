@@ -4,6 +4,12 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
 android {
     namespace 'com.example.music'
     compileSdk 34
@@ -14,6 +20,7 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
+        buildConfigField "String", "GEMINI_API_KEY", "\"${localProps.getProperty('GEMINI_API_KEY', '')}\""
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -36,6 +43,7 @@ android {
     buildFeatures {
         compose true
         viewBinding true
+        buildConfig true
     }
     
     composeOptions {
